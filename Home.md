@@ -9,6 +9,8 @@ then use templates use provided in the repo
 Download templates
 * cd ~/templates
 * git clone https://github.com/PrzemekGrygiel/RHOS10_OVS_with_DVR.git
+* cd RHOS10_OVS_with_DVR/
+
 ### OVS with DPDK 
 * cd ovs-dvr-dpdk/
 ### OVS without DPDK
