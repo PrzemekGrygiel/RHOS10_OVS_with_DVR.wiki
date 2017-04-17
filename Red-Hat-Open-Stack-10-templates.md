@@ -67,6 +67,9 @@ If you use storage networks they should be attached to NIC3 and NIC4 as tagged
 ## Upgrade OVS to version 2.6
 TBD
 
+## Create local repo
+TBD
+
 ### Deploying procedure
 * cd ovs-dvr-km/
 * Edit "network-environment.yaml" providing appropriate VLANs, NICs, network addresses and NUMA configuration
