@@ -7,14 +7,27 @@ Follow the procedure till point 5.6
 then use templates use provided in the repo
 
 Download templates
+* su - stack
+* source stackrc
 * cd ~/templates
 * git clone https://github.com/PrzemekGrygiel/RHOS10_OVS_with_DVR.git
 * cd RHOS10_OVS_with_DVR/
 
-### OVS with DPDK 
+## OVS DVR with DPDK 
 * cd ovs-dvr-dpdk/
-### OVS without DPDK
-* cd ovs-dvr-km/
+* Edit "network-environment.yaml" providing appropriate VLANs, NICs, network addresses and NUMA configuration
+* Start deployment ./overcloud-deploy.sh
+* After deployment move Tenant network from br-ex (tagged) to br-link (untagged)on all compute nodes
+  * log on compute using user heat-admin from director stack user account ([stack@manager ~]$ ssh heat-admin@[compute IP])
+  * ovs-vsctl del-port br-ex [tenant net vlan int. name]
+  * move interface configuration from /etc/sysconfig/network-scripts/ifcfg-vlanXX to /etc/sysconfig/network-scripts/ifcfg-br-link as untagged
+  * ifdown br-link, ifup br-link
+* correct 
 
-# After environment deployment create DPDK VM as described here:
+### After environment deployment create DPDK VM as described here:
 https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/10/html-single/network_functions_virtualization_configuration_guide/#sect-ovd-dpdk-flavor-deploy-instance
+
+## OVS DVR without DPDK
+* cd ovs-dvr-km/
+* Edit "network-environment.yaml" providing appropriate VLANs, NICs, network addresses and NUMA configuration
+* Start deployment ./overcloud-deploy-dvr.sh
