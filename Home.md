@@ -13,7 +13,18 @@ Download templates
 * git clone https://github.com/PrzemekGrygiel/RHOS10_OVS_with_DVR.git
 * cd RHOS10_OVS_with_DVR/
 
-## OVS DVR with DPDK 
+## OVS DVR with DPDK
+### Network configuration
+
+![NICs configuration](https://github.com/PrzemekGrygiel/RHOS10_OVS_with_DVR/blob/master/diagrams/Computes_DPDK.png) 
+  NIC1 - 1G for deploying and management only
+
+  NIC2 - br-ex interface with Internal API (tag) and External network (untag)
+
+  NIC3 and NIC4 - 10G in LACP bond without tagged tenant network interface
+
+
+### Deployment procedure
 * cd ovs-dvr-dpdk/
 * Edit "network-environment.yaml" providing appropriate VLANs, NICs, network addresses and NUMA configuration
 * Start deployment ./overcloud-deploy.sh
@@ -33,6 +44,16 @@ Download templates
 https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/10/html-single/network_functions_virtualization_configuration_guide/#sect-ovd-dpdk-flavor-deploy-instance
 
 ## OVS DVR without DPDK
+### Network configuration
+
+![NICs configuration](https://github.com/PrzemekGrygiel/RHOS10_OVS_with_DVR/blob/master/diagrams/Computes_DPDK.png) 
+  NIC1 - 1G for deploying and management only
+
+  NIC2 - not used
+
+  NIC3 and NIC4 - 10G in LACP bond with tagged interfaces
+
+### Deploying procedure
 * cd ovs-dvr-km/
 * Edit "network-environment.yaml" providing appropriate VLANs, NICs, network addresses and NUMA configuration
 * please notice that network configuration for Controllers and computes is the same
