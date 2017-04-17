@@ -22,12 +22,18 @@ Download templates
   * ovs-vsctl del-port br-ex [tenant net vlan int. name]
   * move interface configuration from /etc/sysconfig/network-scripts/ifcfg-vlanXX to /etc/sysconfig/network-scripts/ifcfg-br-link as untagged
   * ifdown br-link, ifup br-link
-* correct 
+* if creation of VMs fail please add root roghts for libvirt qemu editing /etc/libvirt/qemu.conf uncomentings lines:
 
+      user = "root"
+
+      group = "root
+   and restart libvirt by  
+      systemctl restart libvirtd
 ### After environment deployment create DPDK VM as described here:
 https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/10/html-single/network_functions_virtualization_configuration_guide/#sect-ovd-dpdk-flavor-deploy-instance
 
 ## OVS DVR without DPDK
 * cd ovs-dvr-km/
 * Edit "network-environment.yaml" providing appropriate VLANs, NICs, network addresses and NUMA configuration
+* please notice that network configuration for Controllers and computes is the same
 * Start deployment ./overcloud-deploy-dvr.sh
