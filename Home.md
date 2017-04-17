@@ -23,6 +23,7 @@ Download templates
 
   NIC3 and NIC4 - 10G in LACP bond without tagged tenant network interface
 
+On compute nodes DPDK is enabled, on controllers it is optional.
 If you use storage networks they should be attached to NIC2 as tagged
 ### Deployment procedure
 * cd ovs-dvr-dpdk/
