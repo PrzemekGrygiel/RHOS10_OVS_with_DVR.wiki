@@ -1,3 +1,8 @@
+# Description
+Red Hat OpenStack 10 (Newton)
+OVS 2.5 
+DPDK 2.2
+
 # Deploying steps
 Create director going through steps described in a documentation
 
@@ -56,8 +61,13 @@ https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/10/html
 
 If you use storage networks they should be attached to NIC3 and NIC4 as tagged
 
+## Upgrade OVS to version 2.6
+TBD
+
 ### Deploying procedure
 * cd ovs-dvr-km/
 * Edit "network-environment.yaml" providing appropriate VLANs, NICs, network addresses and NUMA configuration
 * please notice that network configuration for Controllers and computes is the same
 * Start deployment ./overcloud-deploy-dvr.sh
+
+
