@@ -23,7 +23,7 @@ Download templates
 
   NIC3 and NIC4 - 10G in LACP bond without tagged tenant network interface
 
-
+If you use storage networks they should be attached to NIC2 as tagged
 ### Deployment procedure
 * cd ovs-dvr-dpdk/
 * Edit "network-environment.yaml" providing appropriate VLANs, NICs, network addresses and NUMA configuration
@@ -52,6 +52,8 @@ https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/10/html
   NIC2 - not used
 
   NIC3 and NIC4 - 10G in LACP bond with tagged interfaces
+
+If you use storage networks they should be attached to NIC3 and NIC4 as tagged
 
 ### Deploying procedure
 * cd ovs-dvr-km/
