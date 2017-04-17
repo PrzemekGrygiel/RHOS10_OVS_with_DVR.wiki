@@ -1,7 +1,10 @@
 # Description
 Red Hat OpenStack 10 (Newton)
+
 OVS 2.5 
+
 DPDK 2.2
+
 
 # Deploying steps
 Create director going through steps described in a documentation
