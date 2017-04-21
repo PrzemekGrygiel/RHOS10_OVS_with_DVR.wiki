@@ -49,6 +49,12 @@ If you use storage networks they should be attached to NIC2 as tagged
       group = "root
    and restart libvirt by  
       systemctl restart libvirtd
+
+* to have SG change firewall driver from IPtables to OVS as described there:
+
+https://bugzilla.redhat.com/show_bug.cgi?id=1367678
+in openvswitch_agent.ini change to firewall_driver = x to firewall_driver = openvswitch
+
 ### After environment deployment create DPDK VM as described here:
 https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/10/html-single/network_functions_virtualization_configuration_guide/#sect-ovd-dpdk-flavor-deploy-instance
 
