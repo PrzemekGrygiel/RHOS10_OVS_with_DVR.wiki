@@ -5,7 +5,7 @@ nova flavor-create m1.tiny auto 512 1 1
  neutron net-create test; neutron subnet-create test 1.1.1.0/24
 
 #floating IP
- neutron net-create public --router:external=True  --provider:physical_network external --provider:network_type flat --provider:network_type vlan
+  neutron net-create public --router:external=True --provider:physical_network datacentre --provider:network_type vlan
  neutron subnet-create public --allocation-pool start=10.87.29.171,end=10.87.29.174 --gateway=10.87.29.161 --enable_dhcp=False 10.87.29.160/28
  
 #router
