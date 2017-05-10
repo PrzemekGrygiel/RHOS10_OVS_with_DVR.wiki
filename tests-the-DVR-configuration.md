@@ -10,7 +10,7 @@
 
 `#floating IP`
 
-  `neutron net-create public --router:external=True --provider:physical_network datacentre --provider:network_type vlan`
+  ` neutron net-create --provider:network_type vlan --provider:physical_network datacentre --router:external True --name public`
 
  `neutron subnet-create public --allocation-pool start=10.87.29.171,end=10.87.29.174 --gateway=10.87.29.161 --enable_dhcp=False 10.87.29.160/28`
  
